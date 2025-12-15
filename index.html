@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Darling 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:"Playfair Display", Georgia, serif;
+  background:
+    radial-gradient(circle at top,#3a235f,#12091f 65%);
+  color:#fff;
+  text-align:center;
+  overflow:auto;
+}
+
+/* PAGES */
+.page{
+  display:none;
+  min-height:100vh;
+  padding:50px 20px;
+}
+.page.active{display:block}
+
+/* START FLOWER */
+.start-flower{
+  margin-top:120px;
+  font-size:90px;
+  cursor:pointer;
+  animation:floatFlower 3s ease-in-out infinite;
+}
+@keyframes floatFlower{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-18px)}
+  100%{transform:translateY(0)}
+}
+.tap-text{
+  margin-top:20px;
+  font-size:1.4rem;
+  color:#ffd9f0;
+  letter-spacing:2px;
+}
+
+/* CANDLES */
+.candles{
+  display:flex;
+  justify-content:center;
+  gap:36px;
+  margin-bottom:-28px;
+}
+.candle{position:relative;font-size:40px}
+.flame{
+  position:absolute;
+  top:-34px;
+  left:50%;
+  transform:translateX(-50%);
+  width:18px;
+  height:30px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff7c8,#ffcc4d 45%,#ff8c00 75%);
+  box-shadow:0 0 20px #ffd56b,0 0 40px rgba(255,180,60,.9);
+  animation:flicker .28s infinite alternate;
+}
+@keyframes flicker{
+  to{transform:translateX(-50%) scale(.82)}
+}
+.smoke{
+  position:absolute;
+  top:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:22px;
+  animation:smoke 2.4s ease forwards;
+}
+@keyframes smoke{
+  0%{opacity:0;transform:translate(-50%,0) scale(.4)}
+  30%{opacity:.6}
+  100%{opacity:0;transform:translate(-50%,-90px) scale(1.8)}
+}
+
+/* CAKE */
+.cake-area{
+  position:relative;
+  display:inline-block;
+  margin-top:55px;
+}
+.cake{
+  font-size:210px;
+  filter:drop-shadow(0 18px 42px rgba(0,0,0,.6));
+}
+
+/* KNIFE */
+.knife{
+  position:absolute;
+  left:-300px;
+  top:110px;
+  font-size:70px;
+}
+.knife.animate{
+  animation:knifeMove 2.2s cubic-bezier(.22,.8,.3,1) forwards;
+}
+@keyframes knifeMove{
+  0%{transform:translate(0,0) rotate(0)}
+  70%{transform:translate(340px,-14px) rotate(14deg)}
+  100%{transform:translate(380px,0) rotate(22deg)}
+}
+
+/* SLICE */
+.slice{
+  position:absolute;
+  right:-80px;
+  top:80px;
+  font-size:180px;
+  opacity:0;
+}
+.slice.show{
+  animation:sliceOut 1.4s ease forwards;
+}
+@keyframes sliceOut{
+  to{opacity:1;transform:translateX(0)}
+}
+
+/* FLOWER + EMOJI BLAST */
+#blast{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  display:none;
+}
+#blast span{
+  position:absolute;
+  font-size:44px;
+  animation:blast 2.4s ease-out forwards;
+}
+@keyframes blast{
+  0%{transform:scale(.2);opacity:0}
+  20%{opacity:1}
+  100%{transform:translate(var(--x),var(--y)) scale(2.5);opacity:0}
+}
+
+/* LETTER (SIZE SAME – NOT INCREASED) */
+.letter{
+  background:linear-gradient(135deg,#fff8dc,#f2deb3);
+  color:#b35a9c;
+  padding:60px;
+  max-width:980px;
+  height:80vh;
+  margin:30px auto;
+  border-radius:40px;
+  font-size:1.7rem;
+  line-height:2.25;
+  box-shadow:0 45px 120px rgba(0,0,0,.55);
+  overflow-y:auto;
+  text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <h1>Happy Birthday Darling 💖</h1>
+  <p>09 • 03 • 2009</p>
+
+  <div class="start-flower" onclick="go('page2')">🌸</div>
+  <div class="tap-text">Tap the Flower</div>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <h1>Make a Wish ✨</h1>
+
+  <div class="candles">
+    <div class="candle">🕯️<div class="flame"></div></div>
+    <div class="candle">🕯️<div class="flame"></div></div>
+    <div class="candle">🕯️<div class="flame"></div></div>
+  </div>
+
+  <div class="cake-area">
+    <span id="knife" class="knife">🔪</span>
+    <span class="cake">🎂</span>
+    <span id="slice" class="slice">🍰</span>
+  </div>
+
+  <br><br>
+  <div class="tap-text" onclick="cutCake()">Tap to Blow & Cut</div>
+</div>
+
+<!-- BLAST -->
+<div id="blast"></div>
+
+<!-- PAGE 3 -->
+<div id="page3" class="page">
+  <div class="letter">
+    Darling,<br><br>
+
+    Happy Birthday to you 💖  
+    Today is not just a date, it’s a reminder of how special you are.
+
+    Since 09 March 2009, the world has had someone gentle, calm,
+    and beautifully real. Your presence brings warmth in the
+    quietest way.
+
+    When we met on 13 September 2025, everything felt easy,
+    natural, and honest. Some connections don’t need effort —
+    they simply feel right.
+
+    I wish you happiness, peace, and moments that make you smile
+    without even trying.
+
+    <br><br>
+    Happy Birthday once again, Darling 💕  
+    — Deepender 🎀
+  </div>
+</div>
+
+<script>
+function go(id){
+  document.querySelector(".page.active").classList.remove("active");
+  document.getElementById(id).classList.add("active");
+}
+
+function blastEffect(){
+  const wrap=document.getElementById("blast");
+  wrap.innerHTML="";
+  wrap.style.display="block";
+  const items=["🌸","🌺","🎀","💖","✨","🎉"];
+  for(let i=0;i<28;i++){
+    const s=document.createElement("span");
+    s.textContent=items[Math.floor(Math.random()*items.length)];
+    s.style.left="50%";
+    s.style.top="50%";
+    s.style.setProperty("--x",(Math.random()*900-450)+"px");
+    s.style.setProperty("--y",(Math.random()*700-350)+"px");
+    wrap.appendChild(s);
+  }
+  setTimeout(()=>wrap.style.display="none",2400);
+}
+
+function cutCake(){
+  document.querySelectorAll(".flame").forEach(f=>{
+    f.style.opacity=0;
+    const smoke=document.createElement("div");
+    smoke.className="smoke";
+    smoke.textContent="💨";
+    f.parentElement.appendChild(smoke);
+  });
+
+  document.getElementById("knife").classList.add("animate");
+
+  setTimeout(()=>{
+    document.getElementById("slice").classList.add("show");
+    blastEffect();
+  },1500);
+
+  setTimeout(()=>go("page3"),3600);
+}
+</script>
+
+</body>
+</html>
