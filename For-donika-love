@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Donika ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: linear-gradient(to bottom, #ffe6f0, #fff);
+      color: #333;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    /* START SCREEN */
+    .start-screen {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .start-screen h1 {
+      color: #d63384;
+      font-size: 2.7em;
+    }
+
+    .start-btn {
+      margin-top: 25px;
+      padding: 16px 35px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 40px;
+      background: #d63384;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      display: none;
+      padding: 40px 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    p {
+      font-size: 1.1em;
+      line-height: 1.8;
+      margin: 20px 0;
+    }
+
+    .poem {
+      background: rgba(255, 192, 203, 0.25);
+      padding: 25px;
+      border-radius: 12px;
+      margin: 30px 0;
+      font-style: italic;
+    }
+
+    .final {
+      margin-top: 50px;
+      font-size: 1.4em;
+      color: #b30059;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    .yes-btn, .no-btn {
+      padding: 14px 30px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 30px;
+      margin: 10px;
+      cursor: pointer;
+    }
+
+    .yes-btn {
+      background: #d63384;
+      color: white;
+    }
+
+    .no-btn {
+      background: #999;
+      color: white;
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 20px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- START PAGE -->
+<div class="start-screen" id="startScreen">
+  <h1>Hey Donika ❤️</h1>
+  <p>I have something special for you</p>
+  <button class="start-btn" onclick="openCard()">Open 💌</button>
+</div>
+
+<!-- MAIN LETTER -->
+<div class="container" id="mainContent">
+
+  <h1>Dear Donika ❤️</h1>
+
+  <p>
+    Yaad hai jab humne pehli baar baat ki thi —  
+    <strong>13 September 2025</strong>.  
+    Mere liye woh din bahut special tha.
+  </p>
+
+  <p>
+    Tumne mujhe mere hardest time mein support kiya,  
+    aur tab mujhe realise hua ki I truly fell for you.
+  </p>
+
+  <div class="poem">
+    तुम मेरी जिंदगी की सबसे खूबसूरत वजह हो,<br>
+    तुम्हारी मुस्कान मेरे हर दुख को दूर कर देती है।<br>
+    तुम्हारी आँखों में मेरी दुनिया बसती है,<br>
+    और तुम्हारे बिना सब कुछ अधूरा लगता है।
+  </div>
+
+  <div class="poem">
+    तेरे बिना अब कोई ख़्वाहिश अधूरी लगे,<br>
+    तेरी हर मुस्कान मुझे अपनी सी पूरी लगे।<br>
+    क्या तू हमेशा के लिए मेरी हो जाएगी?<br>
+    आओ इस मोहब्बत को एक नाम दे दें।
+  </div>
+
+  <div class="final">
+    Will you be mine… forever? 💖
+  </div>
+
+  <div class="buttons">
+    <button class="yes-btn" onclick="yesClick()">Yes 💍</button>
+    <button class="no-btn" onclick="noClick()">No 🙈</button>
+  </div>
+
+</div>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Lee_Rosevere/Music_For_Podcasts_3/Lee_Rosevere_-_04_-_Blue_Dot_Sessions.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  function openCard() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+    document.getElementById("bgMusic").play();
+
+    for (let i = 0; i < 35; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(heart);
+    }
+  }
+
+  function yesClick() {
+    alert("You just made me the happiest person alive ❤️");
+  }
+
+  function noClick() {
+    alert("It's okay… I’ll still care for you 🤍");
+  }
+</script>
+
+</body>
+</html>
